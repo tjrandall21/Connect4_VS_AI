@@ -1,0 +1,700 @@
+
+pytorch
+2.15.0+cpu:ã÷
+Ü
+board
+conv1.weight
+
+conv1.biasconv2dnode_conv2d"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J[
+	namespaceN: __main__.DQN/conv1: torch.nn.modules.conv.Conv2d/conv2d: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']J≤
+pkg.torch.onnx.fx_nodeó%conv2d : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%x, %p_conv1_weight, %p_conv1_bias, [1, 1], [2, 2]), kwargs = {})J5
+pkg.torch.onnx.name_scopes['', 'conv1', 'conv2d']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 25, in forward
+    x = F.leaky_relu(self.conv1(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+µ
+conv2d
+leaky_relunode_leaky_relu"	LeakyRelu*
+alpha
+◊#<†J?
+	namespace2: __main__.DQN/leaky_relu: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jè
+pkg.torch.onnx.fx_nodeu%leaky_relu : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d,), kwargs = {})J0
+pkg.torch.onnx.name_scopes['', 'leaky_relu']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 25, in forward
+    x = F.leaky_relu(self.conv1(x))
+û
+
+leaky_relu
+conv2.weight
+
+conv2.biasconv2d_1node_conv2d_1"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv2: torch.nn.modules.conv.Conv2d/conv2d_1: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']JΩ
+pkg.torch.onnx.fx_node¢%conv2d_1 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu, %p_conv2_weight, %p_conv2_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv2', 'conv2d_1']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 26, in forward
+    x = F.leaky_relu(self.conv2(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_1leaky_relu_1node_leaky_relu_1"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_1: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_1 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_1,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_1']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 26, in forward
+    x = F.leaky_relu(self.conv2(x))
+¢
+leaky_relu_1
+conv3.weight
+
+conv3.biasconv2d_2node_conv2d_2"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv3: torch.nn.modules.conv.Conv2d/conv2d_2: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jø
+pkg.torch.onnx.fx_node§%conv2d_2 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu_1, %p_conv3_weight, %p_conv3_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv3', 'conv2d_2']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 27, in forward
+    x = F.leaky_relu(self.conv3(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_2leaky_relu_2node_leaky_relu_2"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_2: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_2 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_2,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_2']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 27, in forward
+    x = F.leaky_relu(self.conv3(x))
+¢
+leaky_relu_2
+conv4.weight
+
+conv4.biasconv2d_3node_conv2d_3"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv4: torch.nn.modules.conv.Conv2d/conv2d_3: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jø
+pkg.torch.onnx.fx_node§%conv2d_3 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu_2, %p_conv4_weight, %p_conv4_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv4', 'conv2d_3']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 28, in forward
+    x = F.leaky_relu(self.conv4(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_3leaky_relu_3node_leaky_relu_3"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_3: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_3 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_3,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_3']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 28, in forward
+    x = F.leaky_relu(self.conv4(x))
+¢
+leaky_relu_3
+conv5.weight
+
+conv5.biasconv2d_4node_conv2d_4"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv5: torch.nn.modules.conv.Conv2d/conv2d_4: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jø
+pkg.torch.onnx.fx_node§%conv2d_4 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu_3, %p_conv5_weight, %p_conv5_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv5', 'conv2d_4']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 29, in forward
+    x = F.leaky_relu(self.conv5(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_4leaky_relu_4node_leaky_relu_4"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_4: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_4 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_4,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_4']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 29, in forward
+    x = F.leaky_relu(self.conv5(x))
+¢
+leaky_relu_4
+conv6.weight
+
+conv6.biasconv2d_5node_conv2d_5"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv6: torch.nn.modules.conv.Conv2d/conv2d_5: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jø
+pkg.torch.onnx.fx_node§%conv2d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu_4, %p_conv6_weight, %p_conv6_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv6', 'conv2d_5']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 30, in forward
+    x = F.leaky_relu(self.conv6(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_5leaky_relu_5node_leaky_relu_5"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_5: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_5 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_5,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_5']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 30, in forward
+    x = F.leaky_relu(self.conv6(x))
+¢
+leaky_relu_5
+conv7.weight
+
+conv7.biasconv2d_6node_conv2d_6"Conv*
+kernel_shape@@†*
+group†*
+auto_pad"NOTSET†*
+	dilations@@†*
+strides@@†*
+pads@@@@†J]
+	namespaceP: __main__.DQN/conv7: torch.nn.modules.conv.Conv2d/conv2d_6: aten.conv2d.defaultJi
+pkg.torch.onnx.class_hierarchyG['__main__.DQN', 'torch.nn.modules.conv.Conv2d', 'aten.conv2d.default']Jø
+pkg.torch.onnx.fx_node§%conv2d_6 : [num_users=1] = call_function[target=torch.ops.aten.conv2d.default](args = (%leaky_relu_5, %p_conv7_weight, %p_conv7_bias, [1, 1], [2, 2]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'conv7', 'conv2d_6']Jû
+pkg.torch.onnx.stack_traceˇFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 31, in forward
+    x = F.leaky_relu(self.conv7(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+√
+conv2d_6leaky_relu_6node_leaky_relu_6"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_6: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_6 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%conv2d_6,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_6']Jù
+pkg.torch.onnx.stack_traceFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 31, in forward
+    x = F.leaky_relu(self.conv7(x))
+ô
+leaky_relu_6
+val_3view	node_view"Reshape*
+	allowzero†J3
+	namespace&: __main__.DQN/view: aten.view.defaultJG
+pkg.torch.onnx.class_hierarchy%['__main__.DQN', 'aten.view.default']Jë
+pkg.torch.onnx.fx_nodew%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%leaky_relu_6, [1, -1]), kwargs = {})J*
+pkg.torch.onnx.name_scopes['', 'view']Jó
+pkg.torch.onnx.stack_traceyFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 33, in forward
+    x = x.view(x.size(0), -1)
+∑
+view
+MLP1.weight
+	MLP1.biaslinearnode_linear"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J\
+	namespaceO: __main__.DQN/MLP1: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJk
+pkg.torch.onnx.class_hierarchyI['__main__.DQN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J£
+pkg.torch.onnx.fx_nodeà%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%view, %p_mlp1_weight, %p_mlp1_bias), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'MLP1', 'linear']Jï
+pkg.torch.onnx.stack_traceˆFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 34, in forward
+    x = F.leaky_relu(self.MLP1(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+æ
+linearleaky_relu_7node_leaky_relu_7"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_7: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jë
+pkg.torch.onnx.fx_nodew%leaky_relu_7 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%linear,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_7']Jú
+pkg.torch.onnx.stack_trace~File "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 34, in forward
+    x = F.leaky_relu(self.MLP1(x))
+—
+leaky_relu_7
+MLP2.weight
+	MLP2.biaslinear_1node_linear_1"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J^
+	namespaceQ: __main__.DQN/MLP2: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJk
+pkg.torch.onnx.class_hierarchyI['__main__.DQN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J≠
+pkg.torch.onnx.fx_nodeí%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%leaky_relu_7, %p_mlp2_weight, %p_mlp2_bias), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'MLP2', 'linear_1']Jï
+pkg.torch.onnx.stack_traceˆFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 35, in forward
+    x = F.leaky_relu(self.MLP2(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+¬
+linear_1leaky_relu_8node_leaky_relu_8"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_8: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_8 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%linear_1,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_8']Jú
+pkg.torch.onnx.stack_trace~File "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 35, in forward
+    x = F.leaky_relu(self.MLP2(x))
+—
+leaky_relu_8
+MLP3.weight
+	MLP3.biaslinear_2node_linear_2"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J^
+	namespaceQ: __main__.DQN/MLP3: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJk
+pkg.torch.onnx.class_hierarchyI['__main__.DQN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J≠
+pkg.torch.onnx.fx_nodeí%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%leaky_relu_8, %p_mlp3_weight, %p_mlp3_bias), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'MLP3', 'linear_2']Jï
+pkg.torch.onnx.stack_traceˆFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 36, in forward
+    x = F.leaky_relu(self.MLP3(x))
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+¬
+linear_2leaky_relu_9node_leaky_relu_9"	LeakyRelu*
+alpha
+◊#<†JA
+	namespace4: __main__.DQN/leaky_relu_9: aten.leaky_relu.defaultJM
+pkg.torch.onnx.class_hierarchy+['__main__.DQN', 'aten.leaky_relu.default']Jì
+pkg.torch.onnx.fx_nodey%leaky_relu_9 : [num_users=1] = call_function[target=torch.ops.aten.leaky_relu.default](args = (%linear_2,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'leaky_relu_9']Jú
+pkg.torch.onnx.stack_trace~File "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 36, in forward
+    x = F.leaky_relu(self.MLP3(x))
+∆
+leaky_relu_9
+MLP4.weight
+	MLP4.biasq_valuesnode_linear_3"Gemm*
+transA †*
+transB†*
+alpha  Ä?†*
+beta  Ä?†J^
+	namespaceQ: __main__.DQN/MLP4: torch.nn.modules.linear.Linear/linear_3: aten.linear.defaultJk
+pkg.torch.onnx.class_hierarchyI['__main__.DQN', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J≠
+pkg.torch.onnx.fx_nodeí%linear_3 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%leaky_relu_9, %p_mlp4_weight, %p_mlp4_bias), kwargs = {})J6
+pkg.torch.onnx.name_scopes['', 'MLP4', 'linear_3']Jä
+pkg.torch.onnx.stack_traceÎFile "C:\Users\tjran\AppData\Local\Temp\ipykernel_28344\3963414127.py", line 37, in forward
+    return self.MLP4(x)
+  File "C:\Users\tjran\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+main_graph*[ Bconv1.weightj"
+locationconnect4_dqn.onnx.dataj
+offset0j
+length3200p*ì B
+conv1.biasJÄl⁄)øiYø≥®æA'é>ÏÁDæ§2/øÖæÀπæøÍ‹æ´ÖÑ<9ú4>ªæÑ∫¶æj)äº¢1ßæπJzæ`sæ4ùº√ ΩkDæ∏∫ÒΩÔÄ>#±MΩŸø€C’æúÿßæ√.íæî¸∂æ_tÆΩı¸ìæNòäºiëæ*ì B
+conv2.biasJÄÄ-ÿæhÉπæs«iæœ,jæ¬ ªΩ«–eæ|úKæ≥YÀΩ	=æÔòúΩ≥≈˘ΩPg+æ(*æJbÖºﬂcºª[Øæe¿º≤ÈΩÖ‰Hæ§á>!'N>ÈÙ˚Ω#∏∆æ^Ω¶ñΩ‡É	> ı™æg‘πΩváΩ‡Ñæ	hæΩY¿3Ω*ì B
+conv3.biasJÄ¢2MæÑ<’æMÄæe{”=`cæÑõæ∂»Î=ƒ0–æ÷mræ–∏mæ„æπ1pæ#á<£–˜æÇÒvæn∑¯æ]ΩD7VΩπâéæ»¯ÚΩEéæ"ó†æ®‰>¡÷]æ~íææ–æ≤Ùº»∆8æ`ùÄæêˆ¿æm˙„æN–±æ*ì B
+conv4.biasJÄ.B´æb‹æú^∏=ÿuSøƒÀæ ≥º>‹”òæx™˛æ« æÄFΩ~Ë“=¶i¬æH˘ø‚c
+øß%⁄=wöŸæºp4>ƒ]´=z6ørò◊>…J^æzô3æ◊mø·:ÀæZö˙æ—ö∑>Lø-'æDï>°¶UΩ∂Èêæ∞F˛æ*ì B
+conv5.biasJÄ	ìæ|êáæQ±ø∫:÷æÙø!¨2ø∞»ìæJ£>¨Öøôúø’ò˘>ytøë]>3∏,>
+Dø‹±*æ‚T=É˘ ?QÃæ{∆Ñ?Ÿ∞ø∞§3>L;§=~?üæ»˜0øYuΩ
+1õ?ÏıBøX“∂>Xeçønxu?æ6™Ω*ì B
+conv6.biasJÄø5ø-`^=w=çΩ?‹†8ør%øèôRæ?ÿ-ø‘8ﬁø?‚`ø∆9øÖ[∂æ‰-úø_HùøsøÆÈZøÎæé#øÓãèæ≠†ø…∞ææ˙øæø⁄–àæÁê>¿∞ø^Î‚<÷â8øºπƒºCm?é?*ì B
+conv7.biasJÄ3õ:øÛ⁄æ4ŒøWﬂ?≥Jø	ÜdøB*øjuÆΩ£góæcæøieô?Õ?ó”ø§ı@nüæœ◊)æH‘æÁ?‰≠død‹ñ?^çíø†·„økf„>˘_çø*4?CútæâDøµøø~ÈÆøNuåø¬øÆ˚Ω*⁄2B	MLP1.biasJ»w#·æÉÈ<År'æÚ·˛æÏ^π?óà˜>æ XΩ»ÓOøÓuÄº\o9>eòævÅ¿Ωƒ“Dæ-¿)ƒ∑:(“æ˚∏/?¶®ø°Î4ø†ï‰æ›/˙æ|πr?∏]˘æi?agfø…Ωí-r=AkG?ä02?Ø}öæJVñæ¢πøUø«ø‚,xøQòyæíµæŸ€>I"øê7ªæà6=æ}›væß"]ø:+º>+‚æ<3øô¢*øLE>ë#æ\ø*⁄2B	MLP2.biasJ»/QæÒÛdøæ†?;¡0=´Ê.ø>πSø§¢ôæBÁµæ_ +øﬂåøôƒÕæ‚eøÒ§'¿)vñ>+:å=Iä¿É}>>è€æãøX≠⁄?!ÜæY
+ΩΩ @Ñ>÷ú˛?GãøÄòtª∫cQºáAÃæúfóæü∂º£nVø€∆¶>j,øî,áø*4≥?£\,?3°æáØ æÀﬂ>ÌEÒæpCœ>AT;ø‘zøÇaöø„7_øWÜ@øÕï?Hn>ˇ=? äıæ*⁄2B	MLP3.biasJ»"—;^‚Pæ˛»?”œå?◊Oÿ?√¿®?w‡÷ø7:õ>x∞”æ¡"øh]ø`µ?s¨&ø_T(æ‚˝™>ËP	øøt∞^?Thøë{±<‘ˆóælr≥?s˜Öæ?∫=ø¬?”?<øﬁ>8·Ó=0˘?∫M“?$ ø≠ÄÈΩCß?h(Æ?Ò$.øÒ4`øï˜,?≥,ø-Tàø{·á?$E˛æ˘L⁄?)a¡?0æL?R	A?ﬂ˚¥øä-Xøˇõ >cõ>\î≥Ω*Y2BMLP4.weightj"
+locationconnect4_dqn.onnx.dataj
+offset3200j
+length1400p*-B	MLP4.biasJΩπ˚=´Dª=J…>>3>©>%{>÷DÛ=^ãÿ=*`  Bconv2.weightj"
+locationconnect4_dqn.onnx.dataj
+offset4600j
+length102400p*b  Bconv3.weightj"
+locationconnect4_dqn.onnx.dataj
+offset107000j
+length102400p*b  Bconv4.weightj"
+locationconnect4_dqn.onnx.dataj
+offset209400j
+length102400p*b  Bconv5.weightj"
+locationconnect4_dqn.onnx.dataj
+offset311800j
+length102400p*b  Bconv6.weightj"
+locationconnect4_dqn.onnx.dataj
+offset414200j
+length102400p*b  Bconv7.weightj"
+locationconnect4_dqn.onnx.dataj
+offset516600j
+length102400p*^2¿
+BMLP1.weightj"
+locationconnect4_dqn.onnx.dataj
+offset619000j
+length268800p*\22BMLP2.weightj"
+locationconnect4_dqn.onnx.dataj
+offset887800j
+length10000p*\22BMLP3.weightj"
+locationconnect4_dqn.onnx.dataj
+offset897800j
+length10000p*Bval_3J       ˇˇˇˇˇˇˇˇZ≈
+board
+
+
+
+
+"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbä
+q_values
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"-
+!pkg.torch.onnx.original_node_namelinear_3jÿ
+conv1.weight
+
+ 
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv1_weightj»
+
+conv1.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv1_biasj»
+
+conv2.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv2_biasj»
+
+conv3.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv3_biasj»
+
+conv4.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv4_biasj»
+
+conv5.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv5_biasj»
+
+conv6.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv6_biasj»
+
+conv7.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"1
+!pkg.torch.onnx.original_node_namep_conv7_biasj∆
+	MLP1.bias
+
+
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_mlp1_biasj∆
+	MLP2.bias
+
+
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_mlp2_biasj∆
+	MLP3.bias
+
+
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_mlp3_biasjŒ
+MLP4.weight
+
+
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_mlp4_weightj∆
+	MLP4.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"0
+!pkg.torch.onnx.original_node_namep_mlp4_biasjÿ
+conv2.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv2_weightjÿ
+conv3.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv3_weightjÿ
+conv4.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv4_weightjÿ
+conv5.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv5_weightjÿ
+conv6.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv6_weightjÿ
+conv7.weight
+
+ 
+ 
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"3
+!pkg.torch.onnx.original_node_namep_conv7_weightjœ
+MLP1.weight
+	
+2
+¿
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_mlp1_weightjŒ
+MLP2.weight
+
+2
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_mlp2_weightjŒ
+MLP3.weight
+
+2
+2"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"2
+!pkg.torch.onnx.original_node_namep_mlp3_weightjO
+val_3
+
+
+":
+$pkg.onnxscript.optimizer.folded_from['val_1', 'val_2']j 
+conv2d
+
+
+ 
+
+j$
+
+leaky_relu
+
+
+ 
+
+j"
+conv2d_1
+
+
+ 
+
+j&
+leaky_relu_1
+
+
+ 
+
+j"
+conv2d_2
+
+
+ 
+
+j&
+leaky_relu_2
+
+
+ 
+
+j"
+conv2d_3
+
+
+ 
+
+j&
+leaky_relu_3
+
+
+ 
+
+j"
+conv2d_4
+
+
+ 
+
+j&
+leaky_relu_4
+
+
+ 
+
+j"
+conv2d_5
+
+
+ 
+
+j&
+leaky_relu_5
+
+
+ 
+
+j"
+conv2d_6
+
+
+ 
+
+j&
+leaky_relu_6
+
+
+ 
+
+j
+view
+	
+
+¿
+j
+linear
+
+
+2j
+leaky_relu_7
+
+
+2j
+linear_1
+
+
+2j
+leaky_relu_8
+
+
+2j
+linear_2
+
+
+2j
+leaky_relu_9
+
+
+2Ç“
+0pkg.torch.export.ExportedProgram.graph_signatureù
+# inputs
+p_conv1_weight: PARAMETER target='conv1.weight'
+p_conv1_bias: PARAMETER target='conv1.bias'
+p_conv2_weight: PARAMETER target='conv2.weight'
+p_conv2_bias: PARAMETER target='conv2.bias'
+p_conv3_weight: PARAMETER target='conv3.weight'
+p_conv3_bias: PARAMETER target='conv3.bias'
+p_conv4_weight: PARAMETER target='conv4.weight'
+p_conv4_bias: PARAMETER target='conv4.bias'
+p_conv5_weight: PARAMETER target='conv5.weight'
+p_conv5_bias: PARAMETER target='conv5.bias'
+p_conv6_weight: PARAMETER target='conv6.weight'
+p_conv6_bias: PARAMETER target='conv6.bias'
+p_conv7_weight: PARAMETER target='conv7.weight'
+p_conv7_bias: PARAMETER target='conv7.bias'
+p_mlp1_weight: PARAMETER target='MLP1.weight'
+p_mlp1_bias: PARAMETER target='MLP1.bias'
+p_mlp2_weight: PARAMETER target='MLP2.weight'
+p_mlp2_bias: PARAMETER target='MLP2.bias'
+p_mlp3_weight: PARAMETER target='MLP3.weight'
+p_mlp3_bias: PARAMETER target='MLP3.bias'
+p_mlp4_weight: PARAMETER target='MLP4.weight'
+p_mlp4_bias: PARAMETER target='MLP4.bias'
+x: USER_INPUT
+
+# outputs
+linear_3: USER_OUTPUT
+Ç8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 
