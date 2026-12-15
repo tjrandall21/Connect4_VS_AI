@@ -2,7 +2,7 @@
     "name": "Connect4.Core",
     "rootNamespace": "",
     "references": [
-        "Unity.Sentis"
+        "Unity.InferenceEngine"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

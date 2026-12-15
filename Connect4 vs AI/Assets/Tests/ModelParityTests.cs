@@ -2,7 +2,7 @@ using System;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using Unity.Sentis;
+
 using Connect4.Core;
 
 namespace Connect4.Tests
@@ -42,7 +42,7 @@ namespace Connect4.Tests
         [OneTimeSetUp]
         public void LoadModelAndVectors()
         {
-            var asset = AssetDatabase.LoadAssetAtPath<ModelAsset>(ModelPath);
+            var asset = AssetDatabase.LoadAssetAtPath<Unity.InferenceEngine.ModelAsset>(ModelPath);
             Assert.IsNotNull(asset, $"Model not found or not imported at {ModelPath}");
 
             var json = AssetDatabase.LoadAssetAtPath<TextAsset>(GoldenPath);

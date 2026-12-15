@@ -3,7 +3,7 @@
     "rootNamespace": "",
     "references": [
         "Connect4.Core",
-        "Unity.Sentis",
+        "Unity.InferenceEngine",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],
