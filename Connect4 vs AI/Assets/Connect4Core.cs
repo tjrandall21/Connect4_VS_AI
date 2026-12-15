@@ -153,6 +153,53 @@ namespace Connect4.Core
             return -1;
         }
 
+        /// <summary>
+        /// Would dropping a piece for <paramref name="player"/> in this column complete a line of 4?
+        /// Does not change the board and ignores whose turn it is, so it can also be used to
+        /// ask "could the opponent win here next turn?".
+        /// </summary>
+        public bool WouldWin(int col, int player)
+        {
+            if (!IsLegal(col)) return false;
+            int row = LowestEmptyRow(col);
+            cells[row, col] = player;
+            bool win = FindLine(row, col, player, out _);
+            cells[row, col] = Empty;
+            return win;
+        }
+
+        /// <summary>
+        /// Does the bottom row hold three of this player's pieces in a row with an empty,
+        /// on-board cell at BOTH ends (e.g. _ X X X _)? Bottom-row cells can always be played
+        /// at once, so such a player threatens to win in two places and can't be stopped.
+        /// </summary>
+        public bool HasOpenThreeOnBottomRow(int player)
+        {
+            int r = Rows - 1;
+            for (int c = 1; c + 3 < Cols; c++)      // c = first of the three; c-1 and c+3 must be on the board
+            {
+                if (cells[r, c - 1] == Empty &&
+                    cells[r, c] == player && cells[r, c + 1] == player && cells[r, c + 2] == player &&
+                    cells[r, c + 3] == Empty)
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Would dropping a piece for <paramref name="player"/> in this column create an open
+        /// three on the bottom row? False for any drop that doesn't land on the bottom row.
+        /// Does not change the board.
+        /// </summary>
+        public bool CreatesOpenThreeOnBottomRow(int col, int player)
+        {
+            if (!IsLegal(col) || LowestEmptyRow(col) != Rows - 1) return false;
+            cells[Rows - 1, col] = player;
+            bool found = HasOpenThreeOnBottomRow(player);
+            cells[Rows - 1, col] = Empty;
+            return found;
+        }
+
         // ------------------------------------------------------------------ moves
 
         /// <summary>
@@ -286,7 +333,4 @@ namespace Connect4.Core
             return sb.ToString();
         }
     }
-
-
-    
 }
