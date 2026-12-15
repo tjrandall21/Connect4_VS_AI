@@ -1,0 +1,16 @@
+{
+    "name": "Connect4.Core",
+    "rootNamespace": "",
+    "references": [
+        "Unity.Sentis"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
