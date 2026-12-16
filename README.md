@@ -149,7 +149,8 @@ The rules in `Connect4Board.cs` and `OpponentPolicy.cs` have no Unity dependenci
 
 ## Known limitations
 
-- The model was only trained as the **first player against a random opponent**. It should be stronger when it moves first, and its play as the second player is untested and may be weaker. It is not a strong player against humans.
+- The model was only trained as the **first player against a random opponent**. It should be stronger when it moves first, and its play as the second player is untested and may be weaker.
+- Because it was exclusively played against random play, it does not perform as well against human gameplay.
 - Q-values describe the model's estimate and are not confidence levels. When your moves are compared with the AI, the scores for positions where you would be the second player are the least reliable.
 - Hard mode adds hand-written rules on top of the model. When analysing the model itself, use Normal mode, or treat moves labelled as rule overrides as the rules' decisions.
 
