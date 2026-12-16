@@ -9,7 +9,7 @@ The model comes from [neoyung/connect-4](https://github.com/neoyung/connect-4), 
 ## Features
 
 - **Playable opponent** powered by an ONNX model running in Unity (CPU backend).
-- **Random seat each game**: the AI sometimes moves first and sometimes second (or force either from the Inspector).
+- **Random seat each game**: the AI sometimes moves first and sometimes second (or force either from the dropdown).
 - **Illegal moves are blocked**: full columns are masked out before the AI picks a move.
 - **Two difficulty modes**: *Normal* (the model alone) and *Hard* (the model plus rule-based safety checks).
 - **Replay system**: every game is saved as JSON and can be stepped through, with the model's 7 column scores, blocked columns, rule overrides, and a comparison of your moves with what the AI would have played.
