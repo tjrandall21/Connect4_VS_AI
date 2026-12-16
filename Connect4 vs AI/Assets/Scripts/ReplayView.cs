@@ -77,9 +77,9 @@ namespace Connect4.Replays
                 return;
             }
             summaryText.text =
-                $"Human moves: {s.humanMoves}  |  matched AI: {s.matches}/{s.comparedMoves} ({s.MatchRate * 100f:0}%)\n" +
+                $"Human moves: {s.humanMoves}\nMatched AI: {s.matches}/{s.comparedMoves} ({s.MatchRate * 100f:0}%)\n" +
                 $"Average score gap vs. model's best legal move: {s.avgGap:0.00}\n" +
-                $"Missed wins: {s.missedWins}  |  missed blocks: {s.missedBlocks}\n" +
+                $"Missed wins: {s.missedWins}\nMissed blocks: {s.missedBlocks}\n" +
                 $"AI mode used: {replay.difficulty}";
         }
 
@@ -192,15 +192,17 @@ namespace Connect4.Replays
 
         static void DescribeHumanMove(StringBuilder sb, MoveRecord m, Difficulty mode)
         {
-            sb.AppendLine($"You played column {m.column + 1}: the model ranks it {m.chosenRank} of {m.LegalCount} legal (score {m.chosenQ:0.00})");
+            sb.AppendLine($"You played column {m.column + 1}:");
+            sb.AppendLine($"The model ranks it {m.chosenRank} of {m.LegalCount} legal (score {m.chosenQ:0.00})");
+            sb.AppendLine($"");
             sb.AppendLine($"AI would play column {m.aiColumn + 1} (score {m.q[m.aiColumn]:0.00}): {ReasonText(m.aiReason)}");
             sb.AppendLine(m.MatchedAI
                 ? "Match: yes"
                 : $"Match: no  (score gap vs. model's best legal move: {m.QGap:0.00})");
             if (m.missedWin) sb.AppendLine("You had an immediate win available.");
             if (m.missedBlock) sb.AppendLine("The opponent threatened an immediate win that wasn't blocked.");
-            if (mode == Difficulty.Normal)
-                sb.AppendLine("(AI pick = model's best legal move; rule checks off)");
+            // if (mode == Difficulty.Normal)
+            //     sb.AppendLine("(AI pick = model's best legal move; rule checks off)");
         }
 
         static string ReasonText(MoveReason r)
@@ -210,7 +212,7 @@ namespace Connect4.Replays
                 case MoveReason.WinNow:            return "immediate win";
                 case MoveReason.BlockOpponentWin:  return "blocking an immediate opponent win";
                 case MoveReason.AvoidBlunder:      return "avoiding a move that loses at once";
-                case MoveReason.BlockBottomRowTrap: return "stopping an open three on the bottom row";
+                case MoveReason.BlockBottomRowTrap:return "stopping an open three on the bottom row";
                 default:                           return "model's best legal move";
             }
         }

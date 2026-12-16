@@ -4,7 +4,7 @@ A small Unity Connect Four game where the opponent is a neural network. A Deep Q
 
 The model comes from [neoyung/connect-4](https://github.com/neoyung/connect-4), a reinforcement learning agent trained without prior human knowledge.
 
-<!-- TODO: add a screenshot or GIF of a game and of the replay view, e.g. docs/gameplay.png -->
+![The main game view](Screenshots/MidGame.png)
 
 ## Features
 
@@ -116,11 +116,20 @@ torch.onnx.export(
 )
 ```
 
-Unity needs a single self-contained `.onnx` file. If PyTorch also writes a `.onnx.data` file, re-export with `dynamo=False`. You can sanity-check the file with `onnx.checker` and `onnxruntime` before importing it.
 
 ### Verifying the integration
 
-Golden-vector tests compare Unity's output with PyTorch's on the same positions. Generate `golden.json` from the notebook's environment (boards and the model's 7 Q-values), then run the Edit Mode test that asserts Unity matches within `1e-4` on the CPU backend. 
+5 Tests are included to verify the model integration within Unity. These tests are run through Unity's Test Runner window.
+
+1: `Encoder_MatchesPythonInput_Exactly`: The C# board encoder produces the exact same 42 numbers as the python version.
+
+2: `SeatTwo_EncodesAsTheColourSwapOfSeatOne`: Playing as seat 2 gives the same input as seat 1 with the colors swapped.
+
+3: `Model_MatchesPyTorch_OnPythonInputs`: The imported ONNX model gives the same 7 scores as PyTorch, which isolates the import and inference.
+
+4: `EndToEnd_EncodeThenEvaluate_MatchesPyTorch`: Encode and then run gives the same scores, which is the full integration.
+
+5: `NormalMode_PicksBestLegalColumn_FromGoldenScores`: The masking picks the best legal column and never an illegal one.
 
 ## Project structure
 
@@ -143,6 +152,29 @@ The rules in `Connect4Board.cs` and `OpponentPolicy.cs` have no Unity dependenci
 - The model was only trained as the **first player against a random opponent**. It should be stronger when it moves first, and its play as the second player is untested and may be weaker. It is not a strong player against humans.
 - Q-values describe the model's estimate and are not confidence levels. When your moves are compared with the AI, the scores for positions where you would be the second player are the least reliable.
 - Hard mode adds hand-written rules on top of the model. When analysing the model itself, use Normal mode, or treat moves labelled as rule overrides as the rules' decisions.
+
+## Replay Examples
+
+The Replay view features a game summary on the right, and a turn-by-turn breakdown on the left.
+
+The turn breakdown shows what the Q-Scores are for each possible move. For AI turns, it shows which move got played, and if it differs from the highest Q-Score, explains why it didn't play the higher scoring move (Full column, or the added checks from hard mode)
+
+For human turns, it shows which move the AI would have picked if it was in the same position and why, then shows the difference in Q scores between the move the AI would have played and what the human played. Finally, it points out if the player missed an immediate win or failed to block an immediate win for the AI.
+
+#### Breakdown of an AI move
+![](Screenshots/AI-Move.png)
+
+#### Breakdown of a human move
+![](Screenshots/Human-Move.png)
+
+#### A missed block
+![](Screenshots/Missed-Block.png)
+
+#### The final move
+![](Screenshots/Final-Move.png)
+
+#### A full column is the best score
+![](Screenshots/Blocked-Column.png)
 
 ## Credits
 
